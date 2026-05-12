@@ -1,4 +1,4 @@
-# Droid Responses Proxy
+# factory-droid-bridge
 
 A local HTTP proxy that lets the Factory Droid CLI's BYOK (Bring Your Own Key) feature work with any OpenAI-compatible chat-completions endpoint — Zen Go, OpenRouter, Together, Groq, Fireworks, DeepSeek direct, etc.
 
@@ -239,6 +239,23 @@ This shows exactly what Droid sent and exactly what the proxy forwarded — the 
 - **ZDR-mode encrypted reasoning** — `encrypted_content` blobs are opaque to the proxy. Plaintext `summary` is fine.
 - **Anthropic-native upstreams** — this proxy translates only to Chat Completions. For Claude, configure Droid with `provider: "anthropic"` and a real Anthropic-compatible base URL — that path doesn't go through this proxy at all.
 - **Per-token streaming of custom-tool input** — emitted as a single delta at end of stream. The rest streams per-token.
+
+---
+
+## Tested with
+
+These upstream models have been verified end-to-end through the proxy with Droid — full streaming, tool calling, custom-tool (ApplyPatch) round-trips, and multi-turn agentic loops with reasoning preserved across turns:
+
+| Model | Provider | Notes |
+|---|---|---|
+| `glm-5.1`, `glm-5` | OpenCode Zen Go | Reasoning + ApplyPatch + multi-turn confirmed |
+| `kimi-k2.5`, `kimi-k2.6` | OpenCode Zen Go | reasoning_content cache hits across turns |
+| `deepseek-v4-pro`, `deepseek-v4-flash` | OpenCode Zen Go | Thinking-mode round-trip verified; KV cache reuse working |
+| `mimo-v2.5`, `mimo-v2.5-pro` | OpenCode Zen Go | Same Chat Completions translation path; reasoning preserved |
+
+Other OpenAI-compatible providers (OpenRouter, Together, Groq, Fireworks, Anyscale, DeepSeek direct, etc.) **should work** via the per-model routing config but have not been personally smoke-tested. Open an issue with your config + the relevant body dump from `~/.factory/logs/proxy-bodies/` if a specific provider misbehaves.
+
+Models you access via Droid's native Anthropic adapter (e.g., `minimax-m2.7`, `minimax-m2.5` against Zen Go's `/v1/messages` endpoint) **bypass this proxy entirely** — those use Droid's `provider: "anthropic"` code path directly and don't need a translation layer.
 
 ---
 
