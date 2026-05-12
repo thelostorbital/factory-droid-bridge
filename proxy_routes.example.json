@@ -1,0 +1,47 @@
+{
+  "_comment_1": "EXAMPLE route config — the real proxy_routes.json is auto-generated on first start. Copy this file to proxy_routes.json and edit if you want a head start with multiple providers.",
+  "_comment_2": "First matching route wins. Falls back to default_upstream if no route matches.",
+  "_comment_3": "Matchers (use exactly one per route): `models` (exact match list), `prefix` (startswith), `regex` (re.search).",
+  "_comment_4": "Per-route options: `model_rewrite` (rename before forwarding), `strip_prefix` (drop matched prefix when using `prefix`), `headers` (extra HTTP headers).",
+
+  "default_upstream": "https://opencode.ai/zen/go/v1/chat/completions",
+  "routes": [
+    {
+      "_purpose": "OpenCode Zen Go — bare model names route to its OpenAI-compatible chat-completions endpoint.",
+      "models": [
+        "glm-5.1", "glm-5",
+        "kimi-k2.5", "kimi-k2.6",
+        "deepseek-v4-pro", "deepseek-v4-flash",
+        "mimo-v2.5", "mimo-v2.5-pro"
+      ],
+      "upstream": "https://opencode.ai/zen/go/v1/chat/completions"
+    },
+    {
+      "_purpose": "OpenRouter — Droid sends `openrouter/<actual-model-id>`; proxy strips the prefix.",
+      "prefix": "openrouter/",
+      "strip_prefix": true,
+      "upstream": "https://openrouter.ai/api/v1/chat/completions",
+      "headers": {
+        "HTTP-Referer": "https://factory.ai",
+        "X-Title": "Droid CLI"
+      }
+    },
+    {
+      "_purpose": "Together AI — same prefix-stripping pattern.",
+      "prefix": "together/",
+      "strip_prefix": true,
+      "upstream": "https://api.together.xyz/v1/chat/completions"
+    },
+    {
+      "_purpose": "Groq — match by regex on model name pattern.",
+      "regex": "^groq-",
+      "upstream": "https://api.groq.com/openai/v1/chat/completions"
+    },
+    {
+      "_purpose": "Fireworks — any model named `fireworks/<id>`.",
+      "prefix": "fireworks/",
+      "strip_prefix": true,
+      "upstream": "https://api.fireworks.ai/inference/v1/chat/completions"
+    }
+  ]
+}

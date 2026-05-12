@@ -1,0 +1,25 @@
+# Auto-generated per-user route config (regenerates on first proxy start).
+proxy_routes.json
+
+# Factory CLI's vendored ripgrep, which happens to live in this same
+# directory but is not part of this project.
+rg
+.rg-version
+
+# Logs live in ~/.factory/logs by default; guard against any local override.
+*.log
+proxy-bodies/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Editor / OS cruft
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
