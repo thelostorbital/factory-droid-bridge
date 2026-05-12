@@ -38,7 +38,7 @@ It also includes:
 ## Quick install
 
 ```sh
-git clone https://github.com/<you>/factory-droid-bridge.git
+git clone https://github.com/thelostorbital/factory-droid-bridge.git
 cd factory-droid-bridge
 ./install.sh
 ```
