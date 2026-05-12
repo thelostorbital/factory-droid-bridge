@@ -38,8 +38,8 @@ It also includes:
 ## Quick install
 
 ```sh
-git clone https://github.com/<you>/droid-responses-proxy.git
-cd droid-responses-proxy
+git clone https://github.com/<you>/factory-droid-bridge.git
+cd factory-droid-bridge
 ./install.sh
 ```
 
@@ -432,7 +432,7 @@ The proxy strips `openrouter/` from the model name, so OpenRouter sees `google/g
 Repo (what you `git clone`):
 
 ```
-droid-responses-proxy/
+factory-droid-bridge/
 ├── README.md                                   # this file
 ├── LICENSE                                     # MIT
 ├── droid_responses_proxy.py                    # the proxy (stdlib Python)
